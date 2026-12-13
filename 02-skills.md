@@ -4,7 +4,7 @@
 
 **Goal:** Teach Copilot a small workflow you can reuse.
 
-Our example turns fictional change notes into release notes. **You only need one file: `SKILL.md`.** No templates, scripts, or extra tools are required.
+Our example adds detailed Python comments that explain the intent of each code line, plus a purpose summary at the end of the file. **The Skill itself needs only one file: `SKILL.md`.** You will then create a small rock-paper-scissors game to try it on and reuse in Lab 3.
 
 **You can also build your own Skill instead**, such as a meeting summary, issue brief, or handover checklist.
 
@@ -16,14 +16,14 @@ Unlike project-wide instructions, a Skill is loaded when needed. You can select 
 
 ## 2. Create the folder structure (2 minutes)
 
-Keep `copilot-labs` open in VS Code. Inside the existing `.github` folder, create `skills`, then `release-notes`, then `SKILL.md`. Keep your instruction file from Lab 1:
+Keep `copilot-labs` open in VS Code. Inside the existing `.github` folder, create `skills`, then `detailed-comments`, then `SKILL.md`. Keep your instruction file from Lab 1:
 
 ```text
 copilot-labs
 `-- .github
     |-- copilot-instructions.md
     `-- skills
-        `-- release-notes
+        `-- detailed-comments
             `-- SKILL.md
 ```
 
@@ -31,51 +31,61 @@ Each Skill has its own folder. The main file must be named **`SKILL.md`**.
 
 ## 3. Write the Skill (4 minutes)
 
-### File: `.github\skills\release-notes\SKILL.md`
+### File: `.github\skills\detailed-comments\SKILL.md`
 
 Copy this content:
 
 ```markdown
 ---
-name: release-notes
-description: Turn supplied change notes into a short release summary. Use when asked to write release notes, a changelog, or a version summary.
+name: detailed-comments
+description: Add detailed intent comments to Python programs. Use when asked to create detailed comments, document every line, or explain a Python file through comments.
 ---
 
-# Release notes
+# Detailed Python comments
 
-1. Read the change notes supplied by the user. If none are supplied, ask for them and stop.
-2. Use these three headings in order: Added, Fixed, Breaking changes.
-3. Put each change under the matching heading as one short bullet.
-4. Write "None reported" under any heading with no matching changes.
-5. Use only the supplied facts. Do not invent dates, version numbers, or changes.
-6. Return the release notes in chat. Do not edit files, run commands, or contact external services.
+1. Identify and read the Python file the user selected or attached. If the target is unclear, ask which file to document before editing.
+2. Edit that file to explain the intent of every nonblank code line with a detailed Python # comment. Explain why the line is needed, not just what its syntax means.
+3. Prefer an inline # comment after the code. Where that would break Python syntax, such as inside a multiline string or after a backslash continuation, put the explanation in # comments immediately before the containing statement and identify the relevant lines. Never insert comments into string contents.
+4. Preserve all executable code, indentation, strings, and behavior. Do not refactor, fix bugs, add features, or replace code with explanations.
+5. Improve existing comments where necessary without duplicating them. Leave blank lines blank; comments themselves do not need additional comments.
+6. Always end the file with a # Summary: comment block explaining the purpose of the whole file, its main flow, and its inputs and outputs. Use # on every summary line, not a docstring.
+7. Check the diff to confirm that only comments changed and every code line is explained. If a Python interpreter is available, check syntax without running the program. Report any validation you could not perform.
+8. Briefly summarize the documentation changes in chat.
 ```
 
-The `name` must match the folder name: `release-notes`. The `description` tells Copilot **what the Skill does and when to use it**. Keep the opening and closing `---` lines.
+The `name` must match the folder name: `detailed-comments`. The `description` tells Copilot **what the Skill does and when to use it**. Keep the opening and closing `---` lines.
 
 Save the file. **Your Skill is ready to test.**
 
-## 4. Test your Skill (3 minutes)
+## 4. Test your Skill (5 minutes)
 
 Start a new chat in `copilot-labs` and select the built-in **Agent**.
 
-Type `/`, select **release-notes** from the menu, and add this mock input:
+**First, create the game after saving your Skill.** Send this prompt:
 
 ```text
-/release-notes
-
-- Added a search box to the team directory.
-- Fixed duplicate names in the exported contact list.
-- Removed CSV export. Users must use Excel export instead.
+Create a small command-line rock-paper-scissors game in rock_paper_scissors.py
+in the root of this folder using only the Python standard library.
+Let me play against a random computer choice, show both choices and the result,
+handle invalid input, and let me quit or play again.
+Do not add detailed comments yet; I will apply my documentation Skill next.
 ```
 
-Check the result:
+Open the generated `rock_paper_scissors.py` file and read it. If Python 3 is installed, run `python rock_paper_scissors.py` in the terminal (or `python3 rock_paper_scissors.py` if that is your Python 3 command). Try a valid choice, an invalid choice, and quitting. Keep this same file for Lab 3.
 
-- It uses `Added`, `Fixed`, and `Breaking changes` as headings.
-- Search is under `Added`; duplicate names are under `Fixed`.
-- The removed CSV export and required switch to Excel appear under `Breaking changes`.
+**Then, activate the Skill on the game.** Attach `rock_paper_scissors.py` to your chat using **Add Context > Files**, then type `/`, select **detailed-comments**, and send:
 
-The instructions from Lab 1 still apply. If you kept the greeting rule, your name may appear before the release notes. That is normal.
+```text
+/detailed-comments Please create detailed comments.
+```
+
+Check the saved file, not just the chat answer:
+
+- Every nonblank code line has an explanation of its intent using `#`, inline after the code where safe.
+- The final comment block starts with `# Summary:` and explains the whole file's purpose.
+- The changes add or improve comments without changing executable code or game behavior.
+
+The instructions from Lab 1 still apply. If you kept the greeting rule, every chat answer should start with your name. The greeting belongs in chat, not in the Python file.
 
 Where available, check the chat's tool activity to confirm that Copilot loaded `SKILL.md`.
 
@@ -84,16 +94,14 @@ If the Skill is missing from `/`, save the file, check its path and name, and st
 You can also try this in a new chat, without a slash command:
 
 ```text
-Write release notes from these changes:
-- Added a search box to the team directory.
-- Fixed duplicate names in the exported contact list.
+Please create detailed comments.
 ```
 
-Copilot may select your Skill automatically because the request matches its description. Check for `None reported` under `Breaking changes`. **Automatic selection is not guaranteed; the slash command is the simpler way to test it.**
+Attach the same game file first. Copilot may select your Skill automatically because the request matches its description. Check its tool activity and the saved comments. **Automatic selection is not guaranteed; the slash command is the simpler way to test it.**
 
-## 5. Make it yours (4 minutes)
+## 5. Make it yours (2 minutes)
 
-**Take your own direction:** add one useful rule, such as "Start each change bullet with a verb," then repeat a test.
+**Take your own direction:** add one useful rule, such as "Write comments in language a Python beginner can understand," then repeat a test on the game.
 
 If you chose a different workflow, add it beneath the same `.github\skills` folder. This shows only the new Skill; keep your other files:
 
@@ -105,17 +113,17 @@ copilot-labs
             `-- SKILL.md
 ```
 
-Use your folder name in the `name` field, describe when it should run, and write a few steps. Test with `/your-skill-name` and some fictional input.
+Use your folder name in the `name` field, describe when it should run, and write a few steps. Test with `/your-skill-name` and an appropriate sample file.
 
 ## 6. Share (5 minutes)
 
 One person or pair shows their `SKILL.md`, the prompt that triggered it, and the result.
 
-**Done:** you have built and tested a reusable Skill using just one file.
+**Done:** you have built a reusable documentation Skill and applied it to a Python game. Keep the documented game for the Security Agent in Lab 3.
 
 ## Bonus: add a template (optional, after the main lab)
 
-A template is useful when you want to keep a longer output format in a separate file. **It is not required for a Skill.**
+A template is useful when you want to keep a consistent summary format in a separate file. **It is not required for a Skill.**
 
 Add a `references` folder beside `SKILL.md`, then create `template.md`:
 
@@ -123,33 +131,30 @@ Add a `references` folder beside `SKILL.md`, then create `template.md`:
 copilot-labs
 `-- .github
     `-- skills
-        `-- release-notes
+        `-- detailed-comments
             |-- SKILL.md
             `-- references
                 `-- template.md
 ```
 
-Keep your other project files. In `.github\skills\release-notes\references\template.md`, paste:
+Keep your other project files. In `.github\skills\detailed-comments\references\template.md`, paste:
 
 ```markdown
-# Release summary
+# File summary template
 
-## Added
-- [New capabilities, or "None reported"]
+Use this format for the final Python comment block, replacing the placeholders:
 
-## Fixed
-- [Bug fixes, or "None reported"]
-
-## Breaking changes
-- [Changes requiring user action, or "None reported"]
+# Summary: [Purpose of this whole file.]
+# Flow: [Main steps of the program.]
+# Inputs and outputs: [What the program reads and produces.]
 ```
 
-Replace Step 2 in `SKILL.md` with:
+Replace Step 6 in `SKILL.md` with:
 
 ```markdown
-2. Read [the release template](references/template.md) and use its title and headings.
+6. Read [the file summary template](references/template.md). Always end the Python file with that # Summary: comment block, filled in from the actual code. Use # on every summary line, not a docstring.
 ```
 
-The link is relative to `SKILL.md`; keep its forward slash. Save both files, start a new chat, and repeat `/release-notes` with the same mock input. Check that Copilot reads the template and includes its `Release summary` title.
+The link is relative to `SKILL.md`; keep its forward slash. Save both files, start a new chat, attach the same game file, and repeat `/detailed-comments Please create detailed comments.` Check that Copilot reads the template and uses its summary format at the end of the Python file.
 
 [Next: Custom Agents](03-custom-agents.md) | [Back to overview](README.md)

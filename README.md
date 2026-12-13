@@ -2,7 +2,7 @@
 
 Create your own **Custom Instructions**, **Skill**, and **Custom Agent** using only local folders and Markdown files.
 
-Each lab takes **20 minutes: 15 minutes to build and test, then 5 minutes to share**. There is no application to run, no package to install, and no GitHub repository to create.
+Each lab takes **20 minutes: 15 minutes to build and test, then 5 minutes to share**. You will create a small Python rock-paper-scissors game in Lab 2, document it with your Skill, and review it with your Security Agent in Lab 3. There are no third-party packages to install and no GitHub repository to create.
 
 **The examples are starting points, not assignments you must copy. You can take a different direction and build something useful for your own work in every lab.**
 
@@ -10,7 +10,7 @@ Each lab takes **20 minutes: 15 minutes to build and test, then 5 minutes to sha
 
 You need VS Code with GitHub Copilot Chat installed, signed in, and working. Use a current version approved by your organization. These instructions use Copilot in VS Code; menus and supported features can differ in other clients.
 
-The exercises need no additional software, scripts, services, or extensions. Copilot still needs its usual account access and network connection.
+To run the generated game and check its Python syntax, you also need Python 3 installed. Creating the customization files and reading the generated code do not require a Python interpreter; if one is unavailable, skip execution and note that behavior is unverified. No additional services or extensions are needed. Copilot still needs its usual account access and network connection.
 
 1. Create a local folder named `copilot-labs`.
 2. Use **File > Open Folder** in VS Code to open `copilot-labs`. Keep this same folder open for all three labs.
@@ -23,20 +23,21 @@ Build this structure as you go. You do not need to create all the files before s
 
 ```text
 copilot-labs
-`-- .github
-    |-- copilot-instructions.md
-    |-- skills
-    |   `-- release-notes
-    |       `-- SKILL.md
-    `-- agents
-        `-- lab-planner.agent.md
+|-- .github
+|   |-- copilot-instructions.md
+|   |-- skills
+|   |   `-- detailed-comments
+|   |       `-- SKILL.md
+|   `-- agents
+|       `-- security-reviewer.agent.md
+`-- rock_paper_scissors.py
 ```
 
-**All customization files live beneath one `.github` folder.** Each main exercise needs only one Markdown file; no sample application or extra test files are required.
+**All customization files live beneath one `.github` folder.** Each main exercise adds only one customization Markdown file. The game created in Lab 2 lives in the root of `copilot-labs` and is reused in Lab 3; no extra test files are required.
 
 The main Skills lab needs only `SKILL.md`. Adding a template is an optional bonus at the end of that lab.
 
-The labs build on each other. Instructions from Lab 1 remain active when you test Skills and Agents. If you keep the name-greeting rule, a new chat may start with your name before the lab's expected output. That is normal. If you add your own rules, keep them consistent with the later labs.
+The labs build on each other. Instructions from Lab 1 remain active when you test Skills and Agents. If you keep the name-greeting rule, every chat answer should start with your name before the lab's expected output, including follow-ups. That is normal. If you add your own rules, keep them consistent with the later labs.
 
 All paths in the labs are relative to the folder you opened. `.github` is a real folder name, including the leading dot. Files ending in `.md` are plain-text Markdown files, not `.md.txt` files.
 
@@ -44,9 +45,9 @@ All paths in the labs are relative to the folder you opened. `.github` is a real
 
 | Lab | What you create | How you use it |
 | --- | --- | --- |
-| [1. Custom Instructions](01-custom-instructions.md) | A rule to greet you by name in each new conversation | Copilot applies the rule automatically; test with `Say hey!`. |
-| [2. Skills](02-skills.md) | A repeatable release-notes workflow | Use `/release-notes`, or make a matching request. |
-| [3. Custom Agents](03-custom-agents.md) | One read-only Planner | Select Lab Planner in the Agent picker. |
+| [1. Custom Instructions](01-custom-instructions.md) | A rule to start every answer with your name | Copilot applies the rule automatically; test in a new chat and a follow-up. |
+| [2. Skills](02-skills.md) | A Python documentation workflow with per-line intent comments and an end-of-file summary | Create the game, then use `/detailed-comments Please create detailed comments.` on it. |
+| [3. Custom Agents](03-custom-agents.md) | One read-only Security Agent | Select Security Reviewer in the Agent picker and review the same game. |
 
 **Remember:** Instructions = shared rules. Skill = reusable workflow. Agent = focused role with selected tools.
 

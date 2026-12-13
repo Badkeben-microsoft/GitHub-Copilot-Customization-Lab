@@ -2,7 +2,7 @@
 
 **20 minutes: 15 minutes to build and test, then 5 minutes to share.**
 
-**Goal:** Make Copilot begin each new conversation with your name, without including your name in the test prompt.
+**Goal:** Make Copilot begin every answer with your name, without including your name in the test prompt.
 
 ## 1. Understand Custom Instructions (3 minutes)
 
@@ -14,7 +14,7 @@ In this lab, we use `.github\copilot-instructions.md`. This file provides **proj
 
 Keep instructions short, specific, and easy to check. They guide Copilot, but do not guarantee that every answer will follow every rule.
 
-**Our first rule is deliberately simple:** begin the first reply in each new conversation with the participant's name. This makes the effect easy to spot.
+**Our first rule is deliberately simple:** begin every reply in every interaction with the participant's name. This makes the effect easy to spot.
 
 **You can also take your own direction and create different instructions.** Start with this example if you want a quick first success, then adapt it in "Make it yours."
 
@@ -46,21 +46,21 @@ Open `.github\copilot-instructions.md` and paste:
 ```markdown
 # Conversation greeting
 
-At the beginning of each new conversation, start your first reply with
-"YOUR NAME:", then answer the user's request.
-Only include this greeting in the first reply, not in every reply.
+Please always greet me during every interaction with my name [your name].
+Please start every answer with "[your name]:", then answer my request.
+Apply this to every reply, including follow-ups in the same conversation.
 ```
 
-**Replace `YOUR NAME` with your own name or a fictional nickname.** It means the participant's name, not the agent's name.
+**Replace both occurrences of `[your name]` with your own name or a fictional nickname, without the brackets.** It means the participant's name, not the agent's name.
 
 For example, if you choose Alex, the instruction becomes:
 
 ```markdown
 # Conversation greeting
 
-At the beginning of each new conversation, start your first reply with
-"Alex:", then answer the user's request.
-Only include this greeting in the first reply, not in every reply.
+Please always greet me during every interaction with my name Alex.
+Please start every answer with "Alex:", then answer my request.
+Apply this to every reply, including follow-ups in the same conversation.
 ```
 
 Save the file with `Ctrl+S`. This is a plain Markdown file; no `---` header is needed.
@@ -85,7 +85,7 @@ The exact capitalization may differ. **The important check is that the answer st
 
 Do not paste or attach the instruction file. You are checking that Copilot includes it automatically.
 
-Start another new chat and send `Say hey!` again. The name should appear again because it is a new conversation. A follow-up in the same chat should not repeat the name.
+Send `Say hey again!` as a follow-up in the same chat. That answer should also start with your name. Then start another new chat and send `Say hey!` again. **Every answer should begin with your name**, in both existing and new conversations.
 
 If the name does not appear, save the file, check its location and spelling, and confirm that `copilot-labs` is open in VS Code. Then start a new chat.
 
